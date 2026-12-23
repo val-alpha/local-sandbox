@@ -154,3 +154,14 @@ cargo test
 cargo check
 cargo build --release
 ```
+
+The stdio transport supports end-to-end verification of `initialize`, `tools/list`, and all eight tools: `ping`, `get_workspace_info`, `list_files`, `search_files`, `read_file`, `write_file`, `edit_file`, and `run_shell`.
+
+On Linux/macOS, run a quick stdio smoke test:
+
+```sh
+mkdir -p /tmp/local-sandbox-smoke
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | MCP_TOKEN=test-token SANDBOX_ROOT=/tmp/local-sandbox-smoke cargo run --release -- --stdio
+```
+
+For Vibe CLI, run `/reload-plugins` and `/plugins`, and validate the skill with the Vibe skill parser. Live model testing requires credentials supplied through your environment; never commit or export credentials.
