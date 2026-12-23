@@ -2,9 +2,19 @@
 
 Lightweight MCP server for Windows, Linux, and macOS. The release build produces a native binary and does not require Node.js, Docker, or another runtime.
 
-## Agent skill
+## AI agent quick start
 
-See [skills/local-sandbox/SKILL.md](skills/local-sandbox/SKILL.md) for setup, MCP initialization, available agent tools, and security guidance.
+Copy and run these commands on Linux/macOS:
+
+```sh
+git clone https://github.com/val-alpha/local-sandbox.git
+cd local-sandbox
+cp .env.example .env
+mkdir -p "$HOME/agent-work"
+cargo build --release
+```
+
+Edit `.env` with a real token and the absolute path of the workspace you created. Start the server with `./scripts/start.sh`, configure your MCP client using [Agent configuration](#agent-configuration), and load [skills/local-sandbox/SKILL.md](skills/local-sandbox/SKILL.md) as the agent skill.
 
 ## Tools
 
@@ -87,6 +97,8 @@ On Windows:
 
 ## Agent configuration
 
+Initialize the MCP session using the endpoint and bearer header below, then call `tools/list` to retrieve the authoritative JSON schemas. Prefer the header over a token in the URL because URLs can appear in logs.
+
 Example MCP client configuration; exact field names depend on the client:
 
 ```json
@@ -100,6 +112,12 @@ Example MCP client configuration; exact field names depend on the client:
     }
   }
 }
+```
+
+After connecting, request the available tools:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
 ```
 
 ## Verification

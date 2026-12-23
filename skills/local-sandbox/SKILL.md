@@ -1,47 +1,11 @@
 ---
 name: local-sandbox
-description: Setup, initialize, and use the local sandbox MCP server and its AI agent tools.
+description: Use the local sandbox MCP server tools, agent workflow, and security rules.
 ---
 
 # Local Sandbox
 
-Use this guide from the repository root to set up and initialize the MCP server.
-
-## Setup
-
-1. Install Rust/Cargo with [rustup](https://rustup.rs/).
-2. Copy `.env.example` to `.env`.
-3. Set these values:
-   - `SANDBOX_ROOT`: absolute path to an existing agent workspace directory, separate from the repository.
-   - `MCP_TOKEN`: a long random token.
-   - `MCP_HOST`: `127.0.0.1`.
-   - `MCP_PORT`: `8787`.
-4. Create the agent workspace directory if it does not exist. The server does not create `SANDBOX_ROOT`.
-5. Build and start the server:
-
-```sh
-cargo build --release
-./scripts/start.sh
-```
-
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1
-```
-
-## Initialize the MCP connection
-
-The server exposes MCP Streamable HTTP at `/mcp` on loopback only.
-
-Use the endpoint `http://127.0.0.1:8787/mcp` with this header:
-
-```text
-Authorization: Bearer YOUR_TOKEN
-```
-
-Prefer the header over a token in the URL because URLs can appear in logs. Initialize the MCP session, then call `tools/list` to retrieve the authoritative JSON schemas.
+Use this guide after setting up the MCP server using the repository README.
 
 ## Available tools
 
