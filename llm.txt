@@ -59,7 +59,7 @@ cargo test
 cargo check
 cargo build --release
 
-For stdio E2E, initialize the session, call tools/list, and call all eight tools. For Vibe CLI, run /reload-plugins and /plugins and validate the skill with the Vibe skill parser. A live model smoke test should use Vibe CLI programmatic mode with a cost cap and credentials supplied through the environment. Use a clean virtual environment with mcp<2 if import errors occur. Never read or export credential files from other repositories.
+For stdio E2E, initialize the session, call tools/list, and call all eight tools. For Vibe CLI, run /reload-plugins and /plugins and validate the skill with the Vibe skill parser. A live model test verified that the model invoked localsandbox_ping, received pong, and loaded the local-sandbox skill. Live model testing should use Vibe CLI programmatic mode with a cost cap and credentials supplied through the environment. Use a clean virtual environment with mcp<2 if import errors occur. Never read or export credential files from other repositories.
 
 7. Vibe CLI plugin
 

@@ -164,6 +164,6 @@ mkdir -p /tmp/local-sandbox-smoke
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | MCP_TOKEN=test-token SANDBOX_ROOT=/tmp/local-sandbox-smoke cargo run --release -- --stdio
 ```
 
-For Vibe CLI 2.9.4, the stdio MCP client passed end-to-end calls for all eight tools, and the Vibe skill parser accepted `local-sandbox`. A live model smoke test also passed with a single prompt and a cost cap.
+For Vibe CLI 2.9.4, the stdio MCP client passed end-to-end calls for all eight tools, and the Vibe skill parser accepted `local-sandbox`. A live model test also confirmed that the model invoked `localsandbox_ping`, received `pong`, and loaded the `local-sandbox` skill, with a cost cap.
 
 For Vibe CLI, run `/reload-plugins` and `/plugins` to validate the plugin. If the installed MCP dependency is incompatible, use a clean virtual environment with `mcp<2`. Live model testing requires credentials supplied through your environment; never commit or export credentials.
