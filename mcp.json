@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "local-sandbox": {
+      "type": "stdio",
+      "command": "cargo",
+      "args": ["run", "--release", "--", "--stdio"],
+      "cwd": "./"
+    }
+  }
+}

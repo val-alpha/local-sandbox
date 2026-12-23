@@ -58,3 +58,16 @@ Load skills/local-sandbox/SKILL.md as the local-sandbox agent skill. It contains
 cargo test
 cargo check
 cargo build --release
+
+7. Vibe CLI plugin
+
+The repository also follows the Agent Plugins 1.0 format. The mcp.json file uses stdio and does not store credentials.
+
+Install as a user plugin:
+
+git clone https://github.com/val-alpha/local-sandbox.git ~/.vibe/plugins/local-sandbox
+cd ~/.vibe/plugins/local-sandbox
+cp .env.example .env
+mkdir -p "$HOME/agent-work"
+
+Edit .env with a real token and the absolute workspace path. In Vibe CLI, run /reload-plugins and /plugins. The skill is available as /local-sandbox:local-sandbox. Plugin support is experimental and may change.

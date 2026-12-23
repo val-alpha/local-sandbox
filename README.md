@@ -26,6 +26,23 @@ cargo build --release
 
 Edit `.env` with a real token and the absolute path of the workspace you created. Start the server with `./scripts/start.sh`, configure your MCP client using [Agent configuration](#agent-configuration), and load [skills/local-sandbox/SKILL.md](skills/local-sandbox/SKILL.md) as the agent skill.
 
+## Vibe CLI plugin
+
+The repository follows the Agent Plugins 1.0 format. `plugin.json` declares the plugin and `mcp.json` starts the MCP server over stdio with `cargo run --release -- --stdio`, without storing credentials in the manifest.
+
+Install as a user plugin:
+
+```sh
+git clone https://github.com/val-alpha/local-sandbox.git ~/.vibe/plugins/local-sandbox
+cd ~/.vibe/plugins/local-sandbox
+cp .env.example .env
+mkdir -p "$HOME/agent-work"
+```
+
+For a project plugin, clone into `.vibe/plugins/local-sandbox` instead. Edit `.env` with a real token and the absolute workspace path. In Vibe CLI, run `/reload-plugins`, then `/plugins`. The skill is available as `/local-sandbox:local-sandbox`.
+
+Plugin support is experimental and may change.
+
 ## Tools
 
 - `ping`
