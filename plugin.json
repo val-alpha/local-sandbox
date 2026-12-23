@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-sandbox",
+  "version": "0.1.0",
+  "description": "Local sandbox MCP server and agent skill for confined file tools and shell access.",
+  "repository": "https://github.com/val-alpha/local-sandbox",
+  "license": "MIT",
+  "keywords": ["mcp", "sandbox", "file-tools", "vibe"],
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "Local Sandbox",
+      "toolNamespace": "local_sandbox"
+    }
+  }
+}
