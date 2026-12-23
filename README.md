@@ -2,6 +2,16 @@
 
 Lightweight MCP server for Windows, Linux, and macOS. The release build produces a native binary and does not require Node.js, Docker, or another runtime.
 
+## LLM entry point
+
+AI agents can read [llm.txt](llm.txt) for copyable setup and MCP initialization instructions.
+
+Copy this prompt into your AI agent:
+
+```text
+Clone https://github.com/val-alpha/local-sandbox.git, then read llm.txt in the repository root and follow all instructions to set up the MCP server and the local-sandbox agent skill.
+```
+
 ## AI agent quick start
 
 Copy and run these commands on Linux/macOS:

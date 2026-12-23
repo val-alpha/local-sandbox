@@ -1,0 +1,60 @@
+LOCAL SANDBOX MCP: AI AGENT SETUP AND INITIALIZATION
+
+1. Clone and build
+
+git clone https://github.com/val-alpha/local-sandbox.git
+cd local-sandbox
+cp .env.example .env
+mkdir -p "$HOME/agent-work"
+cargo build --release
+
+On Windows PowerShell:
+Copy-Item .env.example .env
+
+2. Configure .env
+
+MCP_TOKEN=replace-with-a-long-random-token
+SANDBOX_ROOT=/absolute/path/to/agent-work
+MCP_HOST=127.0.0.1
+MCP_PORT=8787
+
+Replace MCP_TOKEN with a real token. Replace SANDBOX_ROOT with the absolute path of an existing agent workspace directory, separate from the repository. Create the workspace directory if it does not exist. The server does not create SANDBOX_ROOT.
+
+3. Start the server
+
+Linux/macOS:
+./scripts/start.sh
+
+Windows PowerShell:
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+
+4. Initialize MCP
+
+Endpoint: http://127.0.0.1:8787/mcp
+Header: Authorization: Bearer YOUR_TOKEN
+
+MCP client configuration:
+{
+  "mcpServers": {
+    "local-sandbox": {
+      "url": "http://127.0.0.1:8787/mcp",
+      "headers": {
+        "Authorization": "Bearer PASTE_YOUR_TOKEN_HERE"
+      }
+    }
+  }
+}
+
+Prefer the header over a token in the URL because URLs can appear in logs. After connecting, request the available tools:
+
+{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
+
+5. Load the agent skill
+
+Load skills/local-sandbox/SKILL.md as the local-sandbox agent skill. It contains the available tools, recommended agent flow, and security notes.
+
+6. Verify
+
+cargo test
+cargo check
+cargo build --release
